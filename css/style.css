@@ -1,0 +1,98 @@
+ /* Estilos base */
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+        * {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            box-sizing: border-box;
+            padding: 0;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #EED891;
+        }
+
+        /* Container principal com perspectiva para o efeito 3D */
+        .wrapper {
+            position: relative;
+            height: 330px;
+            width: 620px;
+            perspective: 1000px;
+        }
+
+        /* A div que contém as duas faces e gira */
+        .wrapper .flip-card {
+            position: relative;
+            height: 100%;
+            width: 100%;
+            transform-style: preserve-3d;
+            transition: transform 1s; /* Animação de 1 segundo para a virada */
+        }
+
+        /* Aciona a virada quando o mouse passa sobre o wrapper */
+        .wrapper:hover .flip-card {
+            transform: rotateY(180deg);
+        }
+
+        /* Estilos para as duas faces do cartão */
+        .flip-card .card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background: #D48600;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            border-top: 2px solid #cc6600;
+            border-left: 2px solid #cc6600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px; /* Espaçamento entre as formas */
+            backface-visibility: hidden; /* O segredo: Esconde o lado que não está de frente para você */
+        }
+
+        /* O verso do cartão começa já virado para trás */
+        .flip-card .back.card {
+            transform: rotateY(180deg);
+        }
+
+        /* Estilos dos elementos internos */
+        .card h1 {
+            color: #4d2600;
+            font-size: 2.5rem;
+            text-align: center;
+            margin: 0;
+        }
+        .card span.circle,
+        .card span.square {
+            height: 110px;
+            width: 110px;
+            border: 10px solid #4d2600;
+        }
+        .card span.circle {
+            border-radius: 50%;
+        }
+        .card span.triangle {
+            position: relative;
+            height: 0;
+            width: 0;
+            border-right: 60px solid transparent;
+            border-left: 60px solid transparent;
+            border-bottom: 110px solid #4d2600;
+        }
+        .card span.triangle:before {
+            content: "";
+            position: absolute;
+            height: 0;
+            width: 0;
+            left: -40px;
+            top: 20px;
+            border-right: 40px solid transparent;
+            border-left: 40px solid transparent;
+            border-bottom: 80px solid #D48600;
+            }
